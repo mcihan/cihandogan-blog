@@ -14,11 +14,11 @@
         {{ range .Pages.ByDate.Reverse }}
         {{ $p := . }}
         {{ $imgs := .Params.images | default slice }}
-        {{ $strip := ge (len $imgs) 3 }}
+        {{ $strip := ge (len $imgs) 2 }}
         <article class="talk-card{{ if $strip }} talk-card--strip{{ end }}">
             {{ if $strip }}
             <div class="talk-card-image">
-                <div class="talk-card-strip">
+                <div class="talk-card-strip" style="grid-template-columns: repeat({{ len (first 3 $imgs) }}, minmax(0, 1fr));">
                     {{ range first 3 $imgs }}<img src="{{ . }}" alt="{{ $p.Title }}" loading="lazy">{{ end }}
                 </div>
             </div>

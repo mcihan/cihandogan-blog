@@ -6,7 +6,6 @@ image: "/images/talks/apidays-paris-2026.jpg"
 images:
   - "/images/talks/apidays-paris-2026.jpg"
   - "/images/talks/apidays-paris-2026-2.jpg"
-  - "/images/talks/apidays-paris-2026-3.jpg"
 event: "apidays"
 location: "Paris, France"
 venue: "CNIT Forest"
