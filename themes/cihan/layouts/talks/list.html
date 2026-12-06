@@ -12,12 +12,21 @@
       {{ .Content }}
       <div class="talks-list">
         {{ range .Pages.ByDate.Reverse }}
-        <article class="talk-card">
-            {{ with .Params.image }}
+        {{ $p := . }}
+        {{ $imgs := .Params.images | default slice }}
+        {{ $strip := ge (len $imgs) 3 }}
+        <article class="talk-card{{ if $strip }} talk-card--strip{{ end }}">
+            {{ if $strip }}
             <div class="talk-card-image">
-                <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+                <div class="talk-card-strip">
+                    {{ range first 3 $imgs }}<img src="{{ . }}" alt="{{ $p.Title }}" loading="lazy">{{ end }}
+                </div>
             </div>
-            {{ end }}
+            {{ else }}{{ with .Params.image }}
+            <div class="talk-card-image">
+                <img src="{{ . }}" alt="{{ $p.Title }}" loading="lazy">
+            </div>
+            {{ end }}{{ end }}
             <div class="talk-card-body">
                 <div class="talk-meta-items">
                     <span class="talk-meta-item talk-meta-date"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> {{ .Date.Format $.Site.Params.dateFormat }}</span>

@@ -3,6 +3,10 @@ title: "apidays London: AI - Spec-Driven Development, Lessons from £Billions in
 date: 2026-09-30
 description: "First public outing of this talk, at OpenAPI Spec Day during apidays London. A year of running spec-driven development inside a payment team: two production projects, the tooling we settled on, and what the DORA numbers did."
 image: "/images/talks/apidays-london-2026.jpg"
+images:
+  - "/images/talks/apidays-london-2026.jpg"
+  - "/images/talks/apidays-london-2026-2.jpg"
+  - "/images/talks/apidays-london-2026-3.jpg"
 event: "apidays London / OpenAPI Spec Day"
 company: "Bally's Intralot"
 location: "Convene Sancroft, St. Paul's, London"

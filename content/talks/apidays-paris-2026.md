@@ -3,6 +3,10 @@ title: "apidays Paris: AI - Spec-Driven Development, Lessons from £Billions in 
 date: 2026-12-01
 description: "The most recent version of the talk, after London and Istanbul. Two sections grew: why staging could not prove what we needed, and the cognitive cost of reviewing code you did not write."
 image: "/images/talks/apidays-paris-2026.jpg"
+images:
+  - "/images/talks/apidays-paris-2026.jpg"
+  - "/images/talks/apidays-paris-2026-2.jpg"
+  - "/images/talks/apidays-paris-2026-3.jpg"
 event: "apidays Paris"
 company: "Bally's Intralot"
 location: "CNIT Forest, Paris"

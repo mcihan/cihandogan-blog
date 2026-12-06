@@ -3,6 +3,10 @@ title: "Devnot Developer Summit: Spec-Driven Development, Lessons from £Billion
 date: 2026-10-17
 description: "Delivered in Turkish to the largest room of the three, at the 10th Devnot Developer Summit. This version leaned into the hard part: where AI broke down on a large payment codebase, and what we changed to get the pipeline back."
 image: "/images/talks/devnot-istanbul-2026.jpg"
+images:
+  - "/images/talks/devnot-istanbul-2026.jpg"
+  - "/images/talks/devnot-istanbul-2026-2.jpg"
+  - "/images/talks/devnot-istanbul-2026-3.jpg"
 event: "Devnot Developer Summit 2026"
 company: "Bally's Intralot"
 location: "Elite World Asia Hotel, Istanbul"
