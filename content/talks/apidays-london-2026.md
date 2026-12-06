@@ -7,9 +7,9 @@ images:
   - "/images/talks/apidays-london-2026.jpg"
   - "/images/talks/apidays-london-2026-2.jpg"
   - "/images/talks/apidays-london-2026-3.jpg"
-event: "apidays London / OpenAPI Spec Day"
-company: "Bally's Intralot"
-location: "Convene Sancroft, St. Paul's, London"
+event: "apidays"
+location: "London, UK"
+venue: "Convene Sancroft, St. Paul's"
 tags:
   - spec-driven-development
   - ai-tools

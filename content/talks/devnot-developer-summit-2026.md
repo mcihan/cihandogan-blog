@@ -7,9 +7,9 @@ images:
   - "/images/talks/devnot-istanbul-2026.jpg"
   - "/images/talks/devnot-istanbul-2026-2.jpg"
   - "/images/talks/devnot-istanbul-2026-3.jpg"
-event: "Devnot Developer Summit 2026"
-company: "Bally's Intralot"
-location: "Elite World Asia Hotel, Istanbul"
+event: "Devnot Developer Summit"
+location: "Istanbul, Turkey"
+venue: "Elite World Asia Hotel"
 tags:
   - spec-driven-development
   - ai-tools

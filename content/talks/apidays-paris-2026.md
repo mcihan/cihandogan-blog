@@ -7,9 +7,9 @@ images:
   - "/images/talks/apidays-paris-2026.jpg"
   - "/images/talks/apidays-paris-2026-2.jpg"
   - "/images/talks/apidays-paris-2026-3.jpg"
-event: "apidays Paris"
-company: "Bally's Intralot"
-location: "CNIT Forest, Paris"
+event: "apidays"
+location: "Paris, France"
+venue: "CNIT Forest"
 tags:
   - spec-driven-development
   - ai-tools
