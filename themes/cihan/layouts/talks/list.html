@@ -1,14 +1,26 @@
 {{ define "main" }}
 <section class="blog-listing">
-  <div class="page-header">
+  <div class="page-header page-header--tight">
       <div class="container">
           <h1>{{ .Title | default "Talks & Events" }}</h1>
-          <p>{{ .Description }}</p>
       </div>
   </div>
 
   <div class="section">
     <div class="container">
+      {{ with .Params.video }}
+      <div class="talks-reel">
+        <a class="talks-reel-frame" href="https://www.youtube.com/watch?v={{ . }}"
+           target="_blank" rel="noopener" data-video="{{ . }}"
+           aria-label="{{ $.Params.video_label | default "Watch the talk highlights" }}">
+          <img src="https://img.youtube.com/vi/{{ . }}/maxresdefault.jpg"
+               onerror="this.onerror=null;this.src='https://img.youtube.com/vi/{{ . }}/hqdefault.jpg'"
+               alt="{{ $.Params.video_label | default "Talk highlights" }}">
+          <span class="talks-reel-play" aria-hidden="true"></span>
+          {{ with $.Params.video_label }}<span class="talks-reel-label">{{ . }}</span>{{ end }}
+        </a>
+      </div>
+      {{ end }}
       {{ .Content }}
       <div class="talks-list">
         {{ range .Pages.ByDate.Reverse }}
@@ -52,4 +64,20 @@
     </div>
   </div>
 </section>
+
+<script>
+document.querySelectorAll('.talks-reel-frame').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var id = a.getAttribute('data-video');
+    if (!id || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    f.title = a.getAttribute('aria-label') || 'Talk highlights';
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    a.parentNode.replaceChild(f, a);
+  });
+});
+</script>
 {{ end }}
