@@ -114,6 +114,7 @@ h4 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
 
 /* --- Sections --- */
 .section { padding: var(--space-3xl) 0; }
+.section--tight-top { padding-top: 1.25rem; }
 .section-alt { background: var(--color-bg-alt); }
 .section-title { text-align: center; margin-bottom: var(--space-2xl); }
 .section-title p { color: var(--color-text-light); margin-top: var(--space-sm); }
