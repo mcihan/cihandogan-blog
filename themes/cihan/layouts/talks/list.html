@@ -8,17 +8,19 @@
 
   <div class="section section--tight-top">
     <div class="container">
-      {{ with .Params.video }}
+      {{ with .Params.videos }}
       <div class="talks-reel">
-        <a class="talks-reel-frame" href="https://www.youtube.com/watch?v={{ . }}"
-           target="_blank" rel="noopener" data-video="{{ . }}"
-           aria-label="{{ $.Params.video_label | default "Watch the talk highlights" }}">
-          <img src="https://img.youtube.com/vi/{{ . }}/maxresdefault.jpg"
-               onerror="this.onerror=null;this.src='https://img.youtube.com/vi/{{ . }}/hqdefault.jpg'"
-               alt="{{ $.Params.video_label | default "Talk highlights" }}">
+        {{ range . }}
+        <a class="talks-reel-frame" href="https://www.youtube.com/watch?v={{ .id }}"
+           target="_blank" rel="noopener" data-video="{{ .id }}"
+           aria-label="{{ .label | default "Watch the talk" }}">
+          <img src="https://img.youtube.com/vi/{{ .id }}/maxresdefault.jpg"
+               onerror="this.onerror=null;this.src='https://img.youtube.com/vi/{{ .id }}/hqdefault.jpg'"
+               alt="{{ .label | default "Talk video" }}" loading="lazy">
           <span class="talks-reel-play" aria-hidden="true"></span>
-          {{ with $.Params.video_label }}<span class="talks-reel-label">{{ . }}</span>{{ end }}
+          {{ with .label }}<span class="talks-reel-label">{{ . }}</span>{{ end }}
         </a>
+        {{ end }}
       </div>
       {{ end }}
       {{ .Content }}

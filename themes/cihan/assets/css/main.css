@@ -358,7 +358,7 @@ a.tag:hover { background: var(--color-primary); color: #fff; }
 /* --- Talks --- */
 .talks-list { display: flex; flex-direction: column; gap: var(--space-xl); }
 /* --- Talks Reel --- */
-.talks-reel { max-width: 640px; margin: 0 auto var(--space-xl); }
+.talks-reel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin: 0 auto var(--space-xl); }
 .talks-reel iframe, .talks-reel-frame { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 0.75rem; }
 .talks-reel-frame { position: relative; overflow: hidden; background: #0f172a; }
 .talks-reel-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease, filter 0.35s ease; }
@@ -367,6 +367,7 @@ a.tag:hover { background: var(--color-primary); color: #fff; }
 .talks-reel-play::after { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%,-50%); border-style: solid; border-width: 13px 0 13px 22px; border-color: transparent transparent transparent #fff; }
 .talks-reel-frame:hover .talks-reel-play { background: var(--color-primary); transform: scale(1.08); }
 .talks-reel-label { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--space-lg); color: #fff; font-weight: 600; font-size: 1.05rem; background: linear-gradient(to top, rgba(15,23,42,0.85), rgba(15,23,42,0)); }
+@media (max-width: 720px) { .talks-reel { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .talks-reel-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; } .talks-reel-play::after { border-width: 10px 0 10px 16px; } .talks-reel-label { font-size: 0.9rem; padding: var(--space-md); } }
 
 .talk-card { display: flex; flex-direction: column; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 0.75rem; overflow: hidden; transition: box-shadow 0.2s; }
