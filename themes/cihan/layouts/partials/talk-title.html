@@ -1,0 +1,8 @@
+{{- $t := . -}}
+{{- if in $t ": " -}}
+  {{- $pre := index (split $t ": ") 0 -}}
+  {{- $rest := strings.TrimPrefix (printf "%s: " $pre) $t -}}
+  <span class="talk-title-venue">{{ $pre }}</span><span class="talk-title-main">{{ $rest }}</span>
+{{- else -}}
+  <span class="talk-title-main">{{ $t }}</span>
+{{- end -}}
