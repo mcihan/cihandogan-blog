@@ -1,9 +1,11 @@
 ---
 title: "Talks & Events"
+slides: "https://docs.google.com/presentation/d/17URqi-uRm06MqNsEyKriQoD5vW59dYN8"
+slides_label: "Presentation slides"
 videos:
   - id: "335ebJbUZvM"
     label: "Highlights from recent talks"
   - id: "WRTOw7Bb5ak"
-    label: "A clip from the talk"
+    label: "Full talk at FOST London"
 description: "Conference talks, tech talks, and presentations I've given on payment systems, database migrations, and software engineering"
 ---
