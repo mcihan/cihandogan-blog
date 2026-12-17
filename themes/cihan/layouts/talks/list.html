@@ -18,6 +18,7 @@
       </p>
       {{ end }}
       {{ with .Params.videos }}
+      <h2 class="talks-section-title">{{ $.Params.videos_heading | default "Talk recordings" }}</h2>
       <div class="talks-reel">
         {{ range . }}
         <a class="talks-reel-frame" href="https://www.youtube.com/watch?v={{ .id }}"
@@ -33,6 +34,7 @@
       </div>
       {{ end }}
       {{ .Content }}
+      <h2 class="talks-section-title">{{ .Params.talks_heading | default "Past talks" }}</h2>
       <div class="talks-list">
         {{ range .Pages.ByDate.Reverse }}
         {{ $p := . }}

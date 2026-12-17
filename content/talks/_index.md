@@ -2,6 +2,8 @@
 title: "Talks & Events"
 slides: "https://docs.google.com/presentation/d/17URqi-uRm06MqNsEyKriQoD5vW59dYN8"
 slides_label: "Presentation slides"
+videos_heading: "Talk recordings"
+talks_heading: "Past talks"
 videos:
   - id: "335ebJbUZvM"
     label: "Highlights from recent talks"
