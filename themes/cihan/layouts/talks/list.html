@@ -34,6 +34,16 @@
       </div>
       {{ end }}
       {{ .Content }}
+      {{ with .Params.upcoming }}
+      <h2 class="talks-section-title">{{ $.Params.upcoming_heading | default "Upcoming" }}</h2>
+      <div class="talks-upcoming">
+        {{ range . }}
+        {{ $inner := printf "<span class=\"up-when\">%s</span><span class=\"up-event\">%s</span>%s" .date .event (cond (ne .location "") (printf "<span class=\"up-where\">%s</span>" .location) "") | safeHTML }}
+        {{ if .url }}<a class="up-row" href="{{ .url }}" target="_blank" rel="noopener">{{ $inner }}<span class="up-go">&rarr;</span></a>
+        {{ else }}<div class="up-row">{{ $inner }}</div>{{ end }}
+        {{ end }}
+      </div>
+      {{ end }}
       <h2 class="talks-section-title">{{ .Params.talks_heading | default "Past talks" }}</h2>
       <div class="talks-list">
         {{ range .Pages.ByDate.Reverse }}

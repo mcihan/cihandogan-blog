@@ -4,6 +4,11 @@ slides: "https://docs.google.com/presentation/d/17URqi-uRm06MqNsEyKriQoD5vW59dYN
 slides_label: "Presentation slides"
 videos_heading: "Talk recordings"
 talks_heading: "Past talks"
+upcoming_heading: "Upcoming"
+upcoming:
+  - event: "Voxxed Days CERN"
+    location: "Switzerland"
+    date: "March 2027"
 videos:
   - id: "335ebJbUZvM"
     label: "Highlights from recent talks"
