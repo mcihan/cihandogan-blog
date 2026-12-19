@@ -9,6 +9,8 @@ upcoming:
   - event: "Voxxed Days CERN"
     location: "Switzerland"
     date: "March 2027"
+    talk: "AI - Spec-Driven Development: Lessons from £Billions in Payments"
+    summary: "A year of spec-driven development in a payment team: seven projects in production, where AI broke down, and what the DORA numbers did."
 videos:
   - id: "335ebJbUZvM"
     label: "Highlights from recent talks"

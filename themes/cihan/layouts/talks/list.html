@@ -35,53 +35,43 @@
       {{ end }}
       {{ .Content }}
       {{ with .Params.upcoming }}
-      <h2 class="talks-section-title">{{ $.Params.upcoming_heading | default "Upcoming" }}</h2>
-      <div class="talks-upcoming">
-        {{ range . }}
-        {{ $inner := printf "<span class=\"up-when\">%s</span><span class=\"up-event\">%s</span>%s" .date .event (cond (ne .location "") (printf "<span class=\"up-where\">%s</span>" .location) "") | safeHTML }}
-        {{ if .url }}<a class="up-row" href="{{ .url }}" target="_blank" rel="noopener">{{ $inner }}<span class="up-go">&rarr;</span></a>
-        {{ else }}<div class="up-row">{{ $inner }}</div>{{ end }}
-        {{ end }}
+      <h2 class="talks-section-title talks-section-title--up">{{ $.Params.upcoming_heading | default "Upcoming" }}<span class="up-badge">Next up</span></h2>
+      {{ range . }}
+      <div class="up-card">
+        <div class="up-tile">
+          <div class="up-ev">{{ .event }}</div>
+          {{ with .location }}<div class="up-loc">{{ . }}</div>{{ end }}
+          <div class="up-date">{{ .date }}</div>
+        </div>
+        <div class="up-body">
+          {{ with .talk }}<div class="up-talk">{{ . }}</div>{{ end }}
+          {{ with .summary }}<p class="up-sum">{{ . }}</p>{{ end }}
+          {{ with .url }}<p style="margin:0"><a class="article-card-link" href="{{ . }}" target="_blank" rel="noopener">Event page &rarr;</a></p>{{ end }}
+        </div>
       </div>
       {{ end }}
+      {{ end }}
       <h2 class="talks-section-title">{{ .Params.talks_heading | default "Past talks" }}</h2>
-      <div class="talks-list">
-        {{ range .Pages.ByDate.Reverse }}
+      <div class="tl">
+        {{ range .Pages.GroupByDate "2006" }}
+        <div class="tl-year">{{ .Key }}</div>
+        {{ range .Pages }}
         {{ $p := . }}
         {{ $imgs := .Params.images | default slice }}
-        {{ $strip := ge (len $imgs) 2 }}
-        <article class="talk-card{{ if $strip }} talk-card--strip{{ end }}">
-            {{ if $strip }}
-            <div class="talk-card-image">
-                <div class="talk-card-strip" style="grid-template-columns: repeat({{ len (first 3 $imgs) }}, minmax(0, 1fr));">
-                    {{ range first 3 $imgs }}<img src="{{ . }}" alt="{{ $p.Title }}" loading="lazy">{{ end }}
-                </div>
-            </div>
-            {{ else }}{{ with .Params.image }}
-            <div class="talk-card-image">
-                <img src="{{ . }}" alt="{{ $p.Title }}" loading="lazy">
-            </div>
-            {{ end }}{{ end }}
-            <div class="talk-card-body">
-                <div class="talk-meta-items">
-                    <span class="talk-meta-item talk-meta-date"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> {{ .Date.Format $.Site.Params.dateFormat }}</span>
-                    {{ with .Params.location }}<span class="talk-meta-item talk-meta-location"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> {{ . }}</span>{{ end }}
-                    {{ with .Params.venue }}<span class="talk-meta-item talk-meta-venue"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> {{ . }}</span>{{ end }}
-                    {{ with .Params.company }}<span class="talk-meta-item talk-meta-company"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg> {{ . }}</span>{{ end }}
-                    {{ with .Params.event }}<span class="talk-meta-item talk-meta-event"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg> {{ . }}</span>{{ end }}
-                </div>
-                <h2 class="talk-title"><a href="{{ .RelPermalink }}">{{ partial "talk-title.html" .Title }}</a></h2>
-                <p class="talk-description">{{ .Description }}</p>
-                {{ with .Params.tags }}
-                <div class="tags">
-                    {{ range . }}
-                    <span class="tag">{{ . }}</span>
-                    {{ end }}
-                </div>
-                {{ end }}
-                <a href="{{ .RelPermalink }}" class="article-card-link">See event details &rarr;</a>
-            </div>
-        </article>
+        <div class="tl-stop">
+          {{ with .Params.location }}<div class="tl-city">{{ . }}</div>{{ end }}
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <div class="tl-meta">{{ .Date.Format $.Site.Params.dateFormat }}{{ with .Params.venue }} &middot; {{ . }}{{ end }}</div>
+          {{ if $imgs }}
+          <a class="tl-strip n{{ len (first 3 $imgs) }}" href="{{ .RelPermalink }}">
+            {{ range first 3 $imgs }}<img src="{{ . }}" alt="{{ $p.Title }}" loading="lazy">{{ end }}
+          </a>
+          {{ else }}{{ with .Params.image }}
+          <a class="tl-strip n1" href="{{ $p.RelPermalink }}"><img src="{{ . }}" alt="{{ $p.Title }}" loading="lazy"></a>
+          {{ end }}{{ end }}
+          <a href="{{ .RelPermalink }}" class="article-card-link">See event details &rarr;</a>
+        </div>
+        {{ end }}
         {{ end }}
       </div>
     </div>
